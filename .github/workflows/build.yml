@@ -7,10 +7,14 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    container:
-      image: ghcr.io/lameguy64/psn00bsdk:latest
     steps:
       - uses: actions/checkout@v4
+      - name: Instalar PSn00bSDK
+        run: |
+          wget -q https://github.com/Lameguy64/PSn00bSDK/releases/download/v0.24/PSn00bSDK-0.24-Linux.zip
+          unzip -q PSn00bSDK-0.24-Linux.zip -d "$RUNNER_TEMP/psn00bsdk"
+          echo "PSN00BSDK=$RUNNER_TEMP/psn00bsdk" >> $GITHUB_ENV
+          echo "$RUNNER_TEMP/psn00bsdk/bin" >> $GITHUB_PATH
       - name: Compilar PS1
         run: |
           cmake -B build
